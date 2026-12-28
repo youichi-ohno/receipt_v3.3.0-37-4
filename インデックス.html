@@ -16,8 +16,7 @@
             font-weight: bold;
             padding-bottom: 6px;
             font-size: 24px;
-            text-align:left;
-            
+            text-align: left;
         }
 
         th, td {
@@ -41,6 +40,7 @@
         .check {
             transform: scale(1.5);
         }
+
         input {
             font-size: 18px;
         }
@@ -58,7 +58,7 @@
         #btn {
             padding: 12px 24px;
             font-size: 20px;
-            margin-top:3px;
+            margin-top: 3px;
         }
 
             #btn:hover {
@@ -79,7 +79,7 @@
     </style>
     <title>レシート表ダウンロード</title>
 </head>
-<body>
+<body id="b">
 
     <h1>レシート表ダウンロード</h1>
     <form id="enterValues">
@@ -97,14 +97,14 @@
                 <td><input type="date" name="begindate" id="begindate"></td>
                 <td><input type="date" name="enddate" id="enddate"></td>
                 <td></td>
-                <td><input type="checkbox" class="check" name="dateinvalid"  id=""/></td>
+                <td><input type="checkbox" class="check" name="dateinvalid" id="" /></td>
                 <td>
                     <select name="center" id="center">
                         <option name="057200前熊センター">057200前熊センター</option>
                         <option name="057201砂子センター">057201砂子センター</option>
                     </select>
                 </td>
-                <td><input type="checkbox" class="check" name="orderinvalid"  id="orderinvalid"/></td>
+                <td><input type="checkbox" class="check" name="orderinvalid" id="orderinvalid" /></td>
             </tr>
         </table>
     </form>
@@ -142,25 +142,28 @@
         </svg>
     </div>
     <script>
+        let contents = document.getElementById('contents');
         let btn = document.getElementById('btn');
         let circle = document.getElementById('circle');
-        let enterValues = document.getElementById('enterValues');        
-        btn.addEventListener('click', function() {
+        let enterValues = document.getElementById('enterValues');
+        let b = document.getElementById('b');
+        btn.addEventListener('click', function () {
             if (enterValues.begindate.value != "" && enterValues.enddate.value != "") {
                 if (!(Boolean(islatterdaylater(enterValues.begindate.value, enterValues.enddate.value)))) {
                     circle.style.display = 'flex';
                     circle.style.justifyContent = 'center';
                     circle.style.alignItems = 'middle';
-                    
+                    b.style.opacity = 0.6;
+                    contents.inert = true;
                 } else {
                     alert('日付が逆転してます');
                 }
             } else {
                 alert('日付が空白です');
             }
-            
-            
-        });        
+
+
+        });
 
         function getDownload() {
             if (enterValues.begindate.value != "" && enterValues.enddate.value != "" && !(Boolean(islatterdaylater(enterValues.begindate.value, enterValues.enddate.value)))) {
@@ -169,6 +172,8 @@
                     .withSuccessHandler(function (resource) {
                         if (resource.status) {
                             circle.style.display = 'none';
+                            b.style.opacity = 1;
+                            contents.inert = false;
                         }
 
                         onSuccess(resource);
@@ -176,6 +181,8 @@
                     })
                     .withFailureHandler(function (err) {
                         circle.style.display = 'none';
+                        b.style.opacity = 1;
+                        contents.inert = false;
                         console.error(err);
                     }).mainFunction([[enterValues.begindate.value], [enterValues.enddate.value], [""], [enterValues.dateinvalid.checked], [enterValues.center.value], [enterValues.orderinvalid.checked]])
             }
