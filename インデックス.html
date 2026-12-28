@@ -163,7 +163,7 @@
         });        
 
         function getDownload() {
-            if (enterValues.begindate.value != "" && enterValues.enddate.value != "" && !(islatterdaylater(enterValues.begindate.value, enterValues.enddate.value))) {
+            if (enterValues.begindate.value != "" && enterValues.enddate.value != "" && !(Boolean(islatterdaylater(enterValues.begindate.value, enterValues.enddate.value)))) {
                 google.script.run
 
                     .withSuccessHandler(function (resource) {
