@@ -43,10 +43,10 @@ function createFormattedPdf(ss100,sheet100,fileName) {
     muteHttpExceptions: true // エラー内容を詳細に確認するため
   };
 
-  let maxRetries=5;
+  let maxRetries=5,sleep1=1500,sleep2=3000;
   for(let i=0;i<maxRetries;i++){
     try{
-      Utilities.sleep(1500);
+      Utilities.sleep(sleep1);
 
       const response = UrlFetchApp.fetch(url, options);
 
@@ -62,7 +62,7 @@ function createFormattedPdf(ss100,sheet100,fileName) {
       if(i===maxRetries-1){
         throw new Error(`PDF作成エラー: ${e.message}`);
       }
-      const waitTime=3000*Math.pow(2,i);
+      const waitTime=sleep2*Math.pow(2,i);
       Utilities.sleep(waitTime);
 
     }

@@ -15,12 +15,12 @@ async function mergePdfBlobs(pdfBlobs, outName) {
   return Utilities.newBlob(await merged.save(), 'application/pdf', outName);
 }
 
-async function savePdf(pdfBlobs,fileNaming){
+async function savePdf(pdfBlobs,fileNaming,joinPdfFileName){
   const sheetname="シート1";
   let ss200=SpreadsheetApp.getActiveSpreadsheet();        
   let activeSheet=ss200.getSheetByName(sheetname);
 
-  let joinPdfBlob=await mergePdfBlobs(pdfBlobs,fileNaming);
+  let joinPdfBlob=await mergePdfBlobs(pdfBlobs,joinPdfFileName);
 
   return joinPdfBlob;
 }  

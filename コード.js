@@ -4,7 +4,7 @@ function doGet() {
 }
 
 function mainFunction([[begindate],[enddate],[print],[dateinvalid],[center],[orderinvalid]]) {
-  let sheetCheckResult=sheetCheck(),tempFile,i,funcReturn=[],sprdstFileExsist,ss,values=[],sheet1,ss1byid,pdfBlobs,fileNaming;
+  let sheetCheckResult=sheetCheck(),tempFile,i,funcReturn=[],sprdstFileExsist,ss,values=[],sheet1,ss1byid,pdfBlobs,fileNaming,joinPdfFileName;
   let pdfDownloadUrl;
   let pdfDownloadBlobData=[];
   if(sheetCheckResult==0){
@@ -24,13 +24,13 @@ function mainFunction([[begindate],[enddate],[print],[dateinvalid],[center],[ord
     ss=funcReturn[0],/*values=funcReturn[1],*/tempFile=funcReturn[2],sheet1=funcReturn[3],sprdstFileExsist=funcReturn[4];
     values=[[begindate],[enddate],[print],[dateinvalid],[center],[orderinvalid]];
     funcReturn=readDataReceiptSheetMain(ss,values,tempFile,sheet1,sprdstFileExsist);
-    pdfBlobs=funcReturn[0],fileNaming=funcReturn[1];    
+    pdfBlobs=funcReturn[0],fileNaming=funcReturn[1],joinPdfFileName=funcReturn[2];    
     
     let joinPdfBlob;
     let pdf=async function(){
       
       try{
-        let blob=await savePdf(pdfBlobs,fileNaming);
+        let blob=await savePdf(pdfBlobs,fileNaming,joinPdfFileName);
 
         // const sheetname="シート1";
         // let ss200=SpreadsheetApp.getActiveSpreadsheet();        
@@ -58,6 +58,7 @@ function mainFunction([[begindate],[enddate],[print],[dateinvalid],[center],[ord
           base64:base64Data,
           mimeType:contentType,
           fileName:fileName,
+          joinFileName:joinPdfFileName,
           status:'ok',
         };
 

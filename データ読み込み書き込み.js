@@ -99,12 +99,12 @@ function readDataReceiptSheetMain(ss,argEnterValues,tempFile,sheet1,sprdstFileEx
 
     let now=new Date();
     let timeZone='Asia/Tokyo',strFileNaming;
-    let fileNaming;
+    let pdfFileName,joinPdfFileName;
     //************************************* */
     //ミリ秒タイプの命名方法
     // let now=new Date();
     // // let msFileNaming=now.getTime();
-    // let fileNaming=now.getMilliseconds();
+    // let pdfFileName=now.getMilliseconds();
     //************************************* */
     
     writeValuesLength=writeValues.length;
@@ -141,8 +141,9 @@ function readDataReceiptSheetMain(ss,argEnterValues,tempFile,sheet1,sprdstFileEx
             i=0;
             k++;
 
-            fileNaming=Utilities.formatDate(now,Session.getScriptTimeZone(),'yyyyMMddHHmmss');
-            fileNaming=String(fileNaming)+String(k);
+            pdfFileName=Utilities.formatDate(now,Session.getScriptTimeZone(),'yyyyMMddHHmmss');
+            joinPdfFileName=pdfFileName;
+            pdfFileName=String(pdfFileName)+String(k);
 
             writeBody21(writeText11,writeText12,writeText13,printValues,tempFile,k,date,"",sheet1);
 
@@ -150,7 +151,7 @@ function readDataReceiptSheetMain(ss,argEnterValues,tempFile,sheet1,sprdstFileEx
             //ここでpdf作成する
             //******************************************************* */
             
-            pdfBlobs[j]=createFormattedPdf(tempFile,sheet1,fileNaming);
+            pdfBlobs[j]=createFormattedPdf(tempFile,sheet1,pdfFileName);
 
             //******************************************************* */
             
@@ -165,10 +166,10 @@ function readDataReceiptSheetMain(ss,argEnterValues,tempFile,sheet1,sprdstFileEx
         }
       } 
     }   
-    return[pdfBlobs,fileNaming];
+    return[pdfBlobs,pdfFileName,joinPdfFileName];
   } 
 
-  return [funcReturn[0],funcReturn[1]];
+  return [funcReturn[0],funcReturn[1],funcReturn[2]];
 }
 
  

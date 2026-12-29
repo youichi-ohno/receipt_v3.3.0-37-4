@@ -51,7 +51,7 @@
             margin-left: 50px;
         }
 
-        #contents {
+        #btnContainer {
             margin-left: 50px;
         }
 
@@ -108,10 +108,8 @@
             </tr>
         </table>
     </form>
-    <div id="contents">
-        <div>
-            <p><button id="btn" onclick="getDownload()">ダウンロード</button></p>
-        </div>
+    <div id="btnContainer">
+        <p><button id="btn" onclick="getDownload()">ダウンロード</button></p>
     </div>
     <div id="circle">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="#2589d0">
@@ -142,19 +140,19 @@
         </svg>
     </div>
     <script>
-        let contents = document.getElementById('contents');
+        let btnContainer = document.getElementById('btnContainer');
         let btn = document.getElementById('btn');
         let circle = document.getElementById('circle');
         let enterValues = document.getElementById('enterValues');
         let b = document.getElementById('b');
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function() {
             if (enterValues.begindate.value != "" && enterValues.enddate.value != "") {
                 if (!(Boolean(islatterdaylater(enterValues.begindate.value, enterValues.enddate.value)))) {
                     circle.style.display = 'flex';
                     circle.style.justifyContent = 'center';
                     circle.style.alignItems = 'middle';
                     b.style.opacity = 0.6;
-                    contents.inert = true;
+                    btnContainer.inert = true;
                 } else {
                     alert('日付が逆転してます');
                 }
@@ -173,16 +171,16 @@
                         if (resource.status) {
                             circle.style.display = 'none';
                             b.style.opacity = 1;
-                            contents.inert = false;
+                            btnContainer.inert = false;
                         }
 
                         onSuccess(resource);
 
                     })
-                    .withFailureHandler(function (err) {
+                    .withFailureHandler(function(err) {
                         circle.style.display = 'none';
                         b.style.opacity = 1;
-                        contents.inert = false;
+                        btnContainer.inert = false;
                         console.error(err);
                     }).mainFunction([[enterValues.begindate.value], [enterValues.enddate.value], [""], [enterValues.dateinvalid.checked], [enterValues.center.value], [enterValues.orderinvalid.checked]])
             }
@@ -205,7 +203,7 @@
 
             const a = document.createElement('a');
             a.href = url;
-            a.download = resource.fileName; // ファイル名を指定（必須）
+            a.download = resource.joinFileName; // ファイル名を指定（必須）
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
