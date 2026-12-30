@@ -62,7 +62,6 @@ function mainFunction([[begindate],[enddate],[print],[dateinvalid],[center],[ord
           status:'ok',
         };
 
-        // return blob;
       }catch(e){
         console.log(e);
       }          

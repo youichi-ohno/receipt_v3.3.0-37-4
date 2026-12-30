@@ -4,12 +4,15 @@
 <head>
     <meta charset="utf-8" />
     <script>
-
+        
     </script>
     <style>
-        table {
-            border-collapse: collapse;
+        .table {
+            border: 1px solid;
             margin-left: 50px;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 5px;
         }
 
         caption {
@@ -27,6 +30,22 @@
             height: 22px;
             text-align: center;
             vertical-align: middle;
+        }
+
+        .table tr:first-child > :first-child {
+            border-top-left-radius: 5px;
+        }
+
+        .table tr:first-child > :last-child {
+            border-top-right-radius: 5px;
+        }
+
+        .table tr:last-child > :first-child {
+            border-bottom-left-radius: 5px;
+        }
+
+        .table tr:last-child > :last-child {
+            border-bottom-right-radius: 5px;
         }
 
         input {
@@ -59,6 +78,7 @@
             padding: 12px 24px;
             font-size: 20px;
             margin-top: 3px;
+            border-radius: 5px;
         }
 
             #btn:hover {
@@ -83,7 +103,7 @@
 
     <h1>レシート表ダウンロード</h1>
     <form id="enterValues">
-        <table border="1">
+        <table class="table">
             <caption>選択項目</caption>
             <tr>
                 <th>開始年月日</th>
@@ -100,8 +120,7 @@
                 <td><input type="checkbox" class="check" name="dateinvalid" id="" /></td>
                 <td>
                     <select name="center" id="center">
-                        <option name="057200前熊センター">057200前熊センター</option>
-                        <option name="057201砂子センター">057201砂子センター</option>
+                        
                     </select>
                 </td>
                 <td><input type="checkbox" class="check" name="orderinvalid" id="orderinvalid" /></td>
@@ -203,7 +222,7 @@
 
             const a = document.createElement('a');
             a.href = url;
-            a.download = resource.joinFileName; // ファイル名を指定（必須）
+            a.download = resource.fileName; // ファイル名を指定（必須）
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
