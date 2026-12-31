@@ -159,6 +159,26 @@
         </svg>
     </div>
     <script>
+        document.addEventListener('DOMContentLoaded', function () {
+          
+            google.script.run
+
+                .withSuccessHandler(function (names) {                    
+                  
+                    names.forEach(function (name) {
+                        let select = document.getElementById('center')                   
+                        const option=new Option(name,name)
+                        select.add(option,null)
+                        
+                    })
+                    
+                })
+                .withFailureHandler(function (err) {
+                    console.log(err.message)
+                })
+                .getSheetNames();
+        });
+
         let btnContainer = document.getElementById('btnContainer');
         let btn = document.getElementById('btn');
         let circle = document.getElementById('circle');

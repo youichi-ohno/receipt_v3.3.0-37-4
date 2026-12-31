@@ -3,6 +3,16 @@ function doGet() {
   
 }
 
+let spreadsheetId="1Phf0dOX_4zl4m3j1wp9jmNbQzYVA_1pd4LqIeOOTKSY";
+
+function getSheetNames(){
+  let ss=SpreadsheetApp.openById(spreadsheetId);
+  return ss.getSheets().map(function(e){
+    return e.getName();
+    
+  });
+}
+
 function mainFunction([[begindate],[enddate],[print],[dateinvalid],[center],[orderinvalid]]) {
   let sheetCheckResult=sheetCheck(),tempFile,i,funcReturn=[],sprdstFileExsist,ss,values=[],sheet1,ss1byid,pdfBlobs,fileNaming,joinPdfFileName;
   let pdfDownloadUrl;
@@ -62,6 +72,7 @@ function mainFunction([[begindate],[enddate],[print],[dateinvalid],[center],[ord
           status:'ok',
         };
 
+        // return blob;
       }catch(e){
         console.log(e);
       }          
